@@ -1,0 +1,254 @@
+:root {
+  --ink: #172033;
+  --muted: #5c6b80;
+  --line: #d5deea;
+  --paper: #f4f7fb;
+  --panel: #ffffff;
+  --navy: #1f4e79;
+  --navy-dark: #163a5c;
+  --dual: #2e75b6;
+  --solo: #548235;
+  --sim: #c65911;
+  --danger: #8d2b2b;
+  --danger-bg: #fdecec;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 14px/1.45 "Avenir Next", "Segoe UI", sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--navy);
+  color: white;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+}
+
+header p {
+  margin: 4px 0 0;
+  color: #d5e4f2;
+  font-size: 13px;
+}
+
+.actions { display: flex; gap: 8px; }
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 24px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.examples button {
+  color: var(--navy-dark);
+  border-color: var(--line);
+  background: var(--paper);
+}
+
+.examples button.active {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+.examples p {
+  margin: 0;
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+button {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: transparent;
+  color: white;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.primary {
+  background: white;
+  color: var(--navy-dark);
+  border-color: white;
+  font-weight: 650;
+}
+
+button:disabled { opacity: 0.6; cursor: wait; }
+
+button.text {
+  border: 0;
+  background: transparent;
+  color: var(--danger);
+  padding: 4px 8px;
+}
+
+#banner {
+  margin: 12px 24px 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: calc(100vh - 78px);
+}
+
+nav {
+  padding: 16px 12px;
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+}
+
+nav button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--ink);
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+nav button.active {
+  background: #e7f0f8;
+  color: var(--navy-dark);
+  font-weight: 650;
+}
+
+main { padding: 20px 24px 40px; overflow: auto; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.panel h2 { margin: 0 0 4px; font-size: 18px; }
+
+.hint { margin: 0 0 14px; color: var(--muted); }
+
+.toolbar { margin-bottom: 12px; }
+
+.toolbar button,
+.cards + .panel button {
+  color: var(--navy-dark);
+  border-color: var(--line);
+  background: white;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 6px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th { color: var(--muted); font-size: 12px; font-weight: 650; }
+
+input, select {
+  width: 100%;
+  border: 1px solid transparent;
+  background: #f7f9fc;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font: inherit;
+  color: inherit;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #b9d2ea;
+  border-color: #b9d2ea;
+  background: white;
+}
+
+input[type="checkbox"] { width: auto; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.card span { display: block; color: var(--muted); font-size: 12px; }
+.card strong { font-size: 22px; }
+
+.gantt-wrap { overflow: auto; }
+
+.gantt { border-collapse: separate; border-spacing: 0; }
+.gantt th, .gantt td {
+  min-width: 72px;
+  text-align: center;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.gantt .resource {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 140px;
+  text-align: left;
+  background: white;
+  font-weight: 650;
+}
+.gantt .group td {
+  background: var(--navy);
+  color: white;
+  text-align: left;
+  font-weight: 650;
+}
+.gantt .day { background: #e7f0f8; text-align: left; padding-left: 8px; }
+.bar-air_dual { background: var(--dual); color: white; }
+.bar-air_solo { background: var(--solo); color: white; }
+.bar-sim { background: var(--sim); color: white; }
+
+.legend { display: flex; gap: 8px; margin-top: 12px; }
+.legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+.swatch-dual { background: var(--dual); }
+.swatch-solo { background: var(--solo); }
+.swatch-sim { background: var(--sim); }
+
+.notes { color: var(--muted); margin: 8px 0 0; }
+.empty { color: var(--muted); }

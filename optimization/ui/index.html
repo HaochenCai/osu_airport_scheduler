@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Airport operations scheduler</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Airport operations scheduler</h1>
+      <p>Enter hours, resources, and demand, then solve for the operations this horizon can support.</p>
+    </div>
+    <div class="actions">
+      <button id="solve" type="button" class="primary">Solve</button>
+    </div>
+  </header>
+  <div class="examples">
+    <button type="button" data-example="small">1 Small example</button>
+    <button type="button" data-example="add-user">2 Add a user</button>
+    <button type="button" data-example="clear-weather">3 Clear weather block</button>
+    <button type="button" data-example="full-week">4 Full week</button>
+    <button type="button" data-example="airport">5 Airport data</button>
+    <p id="example-note"></p>
+  </div>
+  <div id="banner" hidden></div>
+  <div class="layout">
+    <nav id="nav"></nav>
+    <main id="main"></main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
